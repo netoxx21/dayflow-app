@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useAuth } from '../contexts/AuthContext'; // Importado para pegar os dados do usuário logado
+import { useAuth } from '../contexts/AuthContext';
 import Sidebar from '../componets/Sidebar';
 import TasksTab from '../componets/TasksTab';
 import CompletedTasksTab from '../componets/CompletedTasksTab';
@@ -9,29 +9,29 @@ interface DashboardProps {
 }
 
 export default function Dashboard({ onLogout }: DashboardProps) {
-  const { user } = useAuth(); // Puxa as informações dinâmicas do usuário (id, name, email)
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('tasks');
 
   return (
     <div className="min-h-screen w-full flex flex-col md:flex-row bg-slate-50 text-slate-800">
       
-      {/* Sidebar customizada do DayFlow */}
+      {/* Barra lateral da aplicação. */}
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} onLogout={onLogout} />
 
-      {/* Conteúdo Dinâmico */}
+      {/* Conteúdo da aba ativa. */}
       <main className="flex-1 p-6 md:p-10 overflow-y-auto">
         
-        {/* 1. ABA TAREFAS */}
+        {/* Aba de tarefas. */}
         {activeTab === 'tasks' && (
           <TasksTab />
         )}
 
-        {/* 2. ABA CONCLUIDAS (CORRIGIDO: Agora renderiza o componente fluido conectado ao banco) */}
+        {/* Aba de tarefas concluídas. */}
         {activeTab === 'completed' && (
           <CompletedTasksTab />
         )}
 
-        {/* 3. ABA PERFIL (CORRIGIDO: Dados dinâmicos do banco em vez de texto fixo) */}
+        {/* Aba de perfil do usuário. */}
         {activeTab === 'profile' && (
           <div className="space-y-6">
             <div>

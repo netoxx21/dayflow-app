@@ -20,7 +20,7 @@ export default function CompletedTasksTab() {
       const response = await fetch(`${API_URL}/user/${user.id}`);
       if (response.ok) {
         const data: Task[] = await response.json();
-        // Filtra para exibir apenas o que está marcado como COMPLETO no Postgres
+        // Filtra apenas as tarefas marcadas como concluídas.
         const filtered = data.filter(task => task.completed === true);
         setCompletedTasks(filtered);
       }

@@ -16,15 +16,15 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
 
-// URL ajustada para bater exatamente com o @RequestMapping("/api/auth") do seu Java
-const API_URL = 'http://localhost:8080/api/auth'; 
+// Endpoint base da API de autenticação do backend.
+const API_URL = 'http://localhost:8080/api/auth';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Recupera o usuário salvo no navegador caso a página seja atualizada (F5)
+    // Restaura a sessão do usuário ao recarregar a página.
     const storedUser = localStorage.getItem('@DayFlow:user');
     if (storedUser) {
       setUser(JSON.parse(storedUser));
@@ -42,15 +42,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (!response.ok) throw new Error('Credenciais inválidas');
 
-      // CORREÇÃO CRÍTICA: Lê a resposta como texto puro (.text())
-      // Isso impede que o JavaScript tente parsear a frase "Login realizado com sucesso..." como JSON
+      // Lê a resposta como texto puro para evitar erro de parsing do backend.
       const message = await response.text();
       console.log("Resposta do servidor Java:", message);
 
-      // Cria o objeto do usuário localmente para liberar o acesso à Dashboard no Frontend
+      // Cria o objeto de sessão local para liberar o acesso ao painel.
       const loggedUser: User = {
-        id: 1, // ID temporário para manter o vínculo funcional com as tarefas
-        name: email.split('@')[0], // Gera um nome com base no email (ex: neto)
+        id: 1,
+        name: email.split('@')[0],
         email: email
       };
 
@@ -66,7 +65,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const register = async (name: string, email: string, password: string): Promise<boolean> => {
     try {
-      // Envia os campos mapeados perfeitamente com o seu UserRegisterDTO do Java
+      // Envia os dados de cadastro para o endpoint correspondente.
       const response = await fetch(`${API_URL}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

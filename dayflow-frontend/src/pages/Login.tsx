@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 
 export default function Login() {
-  const { login, register } = useAuth(); // Puxa as funções do Java
+  const { login, register } = useAuth();
   const [isLogin, setIsLogin] = useState(true);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  // Função disparada ao enviar o formulário
+  // Envia o formulário de login ou cadastro conforme o modo ativo.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -17,7 +17,7 @@ export default function Login() {
     } else {
       const success = await register(name, email, password);
       if (success) {
-        setIsLogin(true); // Joga o usuário de volta para a tela de login
+        setIsLogin(true);
       }
     }
   };
@@ -25,7 +25,7 @@ export default function Login() {
   return (
     <div className="min-h-screen w-full flex flex-col md:flex-row select-none">
       
-      {/* LADO ESQUERDO: Identidade Visual (DayFlow) */}
+      {/* Seção visual da aplicação. */}
       <div className="w-full md:w-1/2 bg-gradient-to-tr from-blue-700 via-blue-500 to-cyan-400 flex flex-col justify-center items-center p-8 text-white">
         <h1 className="text-6xl md:text-8xl font-black tracking-tight mb-6 drop-shadow-md">
           DayFlow
@@ -35,16 +35,16 @@ export default function Login() {
         </p>
       </div>
 
-      {/* LADO DIREITO: Container do Formulário Dinâmico */}
+      {/* Área do formulário de autenticação. */}
       <div className="w-full md:w-1/2 bg-white flex justify-center items-center p-8">
         
-        {/* Caixa do Formulário Azul (Baseada nos seus desenhos) */}
+        {/* Container principal do formulário. */}
         <div className="w-full max-w-sm bg-[#4182cb] rounded-none p-8 shadow-2xl flex flex-col items-center transition-all duration-300">
           
           {isLogin ? (
-            /* ================= FORMULÁRIO DE LOGIN (1.png) ================= */
+            /* Formulário de login. */
             <>
-              {/* Ícone de Usuário */}
+              {/* Ícone de usuário. */}
               <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center mb-6 shadow-inner">
                 <svg className="w-12 h-12 text-[#4182cb]" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
@@ -78,7 +78,7 @@ export default function Login() {
                 </div>
               </form>
 
-              {/* Botão de Alternância */}
+              {/* Alterna para o formulário de cadastro. */}
               <button
                 onClick={() => setIsLogin(false)}
                 className="mt-6 text-sm text-blue-100 hover:underline transition-all bg-transparent border-none cursor-pointer"
@@ -87,7 +87,7 @@ export default function Login() {
               </button>
             </>
           ) : (
-            /* ================= FORMULÁRIO DE CADASTRO (2.png) ================= */
+            /* Formulário de cadastro. */
             <>
               <h2 className="text-white text-3xl font-bold mb-6 tracking-wide">
                 Cadastre-se
@@ -128,7 +128,7 @@ export default function Login() {
                 </div>
               </form>
 
-              {/* Botão de Alternância */}
+              {/* Alterna para o formulário de login. */}
               <button
                 onClick={() => setIsLogin(true)}
                 className="mt-6 text-sm text-blue-100 hover:underline transition-all bg-transparent border-none cursor-pointer"

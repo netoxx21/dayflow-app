@@ -5,7 +5,7 @@ import Dashboard from './pages/Dashboard';
 function MainApp() {
   const { user, logout, loading } = useAuth();
 
-  // Tela de carregamento enquanto verifica o localStorage ao abrir a página
+  // Exibe a tela de carregamento enquanto a sessão é validada.
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-900 text-white font-bold text-xl">
@@ -14,7 +14,7 @@ function MainApp() {
     );
   }
 
-  // Se o usuário existir no contexto (estiver logado), mostra o Dashboard, senão barra no Login
+  // Direciona o usuário para o painel principal ou para a tela de login.
   return user ? <Dashboard onLogout={logout} /> : <Login />;
 }
 

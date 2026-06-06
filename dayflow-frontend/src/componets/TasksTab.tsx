@@ -17,7 +17,7 @@ export default function TasksTab() {
     const [description, setDescription] = useState('');
     const [tasks, setTasks] = useState<Task[]>([]);
 
-    // Busca as tarefas vinculadas ao usuário ativo.
+    // Carrega as tarefas pendentes do usuário autenticado.
     const fetchTasks = async () => {
         if (!user || !user.id) return;
         try {
@@ -25,7 +25,7 @@ export default function TasksTab() {
             if (response.ok) {
                 const data: Task[] = await response.json();
 
-                // Exibe apenas as tarefas ainda pendentes na interface.
+                // Filtra apenas as tarefas ainda em aberto.
                 const pendingTasks = data.filter(task => task.completed === false);
 
                 setTasks(pendingTasks);
@@ -51,12 +51,12 @@ export default function TasksTab() {
                 body: JSON.stringify({
                     title: title,
                     description: description,
-                    userId: user.id // Vincula com o ID real do usuário logado
+                    userId: user.id,
                 }),
             });
 
             if (response.ok) {
-                fetchTasks(); // Atualiza a lista com a nova tarefa.
+                fetchTasks();
                 setTitle('');
                 setDescription('');
                 setShowForm(false);
@@ -66,7 +66,7 @@ export default function TasksTab() {
         }
     };
 
-    // Marca a tarefa como concluída e remove o item pendente da tela.
+    // Marca a tarefa como concluída e atualiza a interface.
     const handleCompleteTask = async (id: number) => {
         try {
             const response = await fetch(`${API_URL}/${id}/complete`, {
@@ -81,7 +81,7 @@ export default function TasksTab() {
         }
     };
 
-    // Exclui a tarefa diretamente após a confirmação do usuário.
+    // Exclui a tarefa após confirmação do usuário.
     const handleDeleteTask = async (id: number) => {
         try {
             const response = await fetch(`${API_URL}/${id}`, {
@@ -103,7 +103,7 @@ export default function TasksTab() {
                 <p className="text-slate-500">Organize as atividades da sua rotina diária.</p>
             </div>
 
-            {/* Lista principal das tarefas pendentes. */}
+            {/* Lista de tarefas pendentes. */}
             <div className="space-y-3">
                 {tasks.length === 0 ? (
                     <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-100 text-center text-slate-400 font-medium">
@@ -141,7 +141,7 @@ export default function TasksTab() {
                 )}
             </div>
 
-            {/* Alterna entre o botão de adicionar e o formulário de criação. */}
+            {/* Alterna entre o botão de criação e o formulário. */}
             {!showForm ? (
                 <div className="flex justify-center pt-2">
                     <button
